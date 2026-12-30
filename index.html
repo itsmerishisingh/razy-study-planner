@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAZY Study Planner — Exam-Date Study Plan in Minutes</title>
+<meta name="description" content="Turn your exam date, subjects and daily hours into a subject-wise session plan with a daily timetable. Runs in the browser.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="brand">RAZY</p>
+    <h1>Study Planner</h1>
+    <p class="sub">Exam date in, plan out. Subjects get sessions by priority, the last days stay free for revision, and every day has a clear timetable.</p>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <section class="card">
+    <h2>Subjects</h2>
+    <div id="subjects"></div>
+    <button id="addSubject" type="button" class="ghost">+ Add subject</button>
+    <p class="hint">Priority: High subjects get more sessions than Low ones.</p>
+
+    <h2>Dates &amp; time</h2>
+    <div class="row">
+      <label>Start date<input id="startDate" type="date"></label>
+      <label>Exam date<input id="examDate" type="date"></label>
+    </div>
+    <div class="row">
+      <label>Hours per day<input id="hoursPerDay" type="number" min="0.5" max="16" step="0.5" value="3"></label>
+      <label>Session length (min)<input id="sessionMinutes" type="number" min="15" max="180" step="5" value="45"></label>
+    </div>
+    <div class="row">
+      <label>Break between sessions (min)<input id="breakMinutes" type="number" min="0" max="60" step="5" value="10"></label>
+      <label>Start time<input id="startTime" type="time" value="16:00"></label>
+    </div>
+    <p id="error" class="error" role="alert"></p>
+  </section>
+
+  <section class="card result">
+    <h2>Your plan</h2>
+    <div id="summary" class="stats"></div>
+    <h3>Sessions per subject</h3>
+    <div id="allocation"></div>
+    <h3>Daily timetable</h3>
+    <ol id="timetable" class="timetable"></ol>
+    <div class="actions">
+      <button id="copyPlan" type="button" class="primary">Copy plan</button>
+      <button id="downloadPlan" type="button" class="ghost">Download .txt</button>
+    </div>
+    <p id="toast" class="toast" role="status"></p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Built by Rishi Singh — building <strong>RAZY</strong> (websites, apps &amp; UI/UX). Your plan is saved only in this browser.</p>
+</footer>
+
+<script src="src/logic.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
